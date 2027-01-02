@@ -1063,6 +1063,407 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Photo pip indicator on calendar cells */
+    .photo-pip {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 9px;
+      height: 9px;
+      color: var(--gold-soft);
+      opacity: 0.9;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .photo-pip svg {
+      width: 9px;
+      height: 9px;
+      display: block;
+    }
+
+    /* Before Photo Gate Card */
+    .photo-card {
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(212, 175, 55, 0.12), transparent 58%),
+        #111115;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card.is-saved {
+      border-color: rgba(212, 175, 55, 0.28);
+      background: #101014;
+      padding: 11px 12px;
+    }
+
+    .photo-card.shake {
+      animation: gentleShake 0.36s cubic-bezier(.36,.07,.19,.97);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45);
+    }
+
+    @keyframes gentleShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(3px); }
+      30%, 50%, 70% { transform: translateX(-4px); }
+      40%, 60% { transform: translateX(4px); }
+    }
+
+    .photo-required-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      padding: 4px 2px;
+    }
+
+    .cam-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-soft);
+    }
+
+    .photo-required-inner h3 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .photo-required-inner p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.42;
+      color: var(--text-muted);
+      max-width: 300px;
+    }
+
+    .photo-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 41px;
+      margin-top: 2px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #d8b546, #b9932c);
+      color: #0b0b0d;
+      font-size: 13.5px;
+      font-weight: 650;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.14s ease, transform 0.1s ease;
+    }
+
+    .photo-cta-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .photo-cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .photo-cta-btn.busy {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .photo-privacy-note {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      letter-spacing: 0.01em;
+    }
+
+    .photo-saved-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .photo-thumb-btn {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a0a0d;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .photo-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-zoom {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(9, 9, 11, 0.78);
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .photo-saved-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .photo-saved-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--gold-soft);
+      margin-bottom: 2px;
+    }
+
+    .photo-saved-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .photo-saved-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .photo-mini-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .photo-mini-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .photo-mini-btn.danger {
+      color: var(--danger);
+      border-color: rgba(212, 107, 107, 0.25);
+      background: rgba(212, 107, 107, 0.06);
+    }
+
+    .photo-mini-btn.danger:hover {
+      background: rgba(212, 107, 107, 0.14);
+    }
+
+    /* Locked Step State */
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .step-item.locked {
+      opacity: 0.56;
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.11);
+      background: rgba(19, 19, 23, 0.6);
+    }
+
+    .step-item.locked:hover {
+      opacity: 0.72;
+      border-color: rgba(212, 175, 55, 0.28);
+      background: rgba(24, 24, 29, 0.72);
+    }
+
+    .step-item.locked .check-circle {
+      border-color: rgba(212, 175, 55, 0.35);
+      color: var(--gold-soft);
+    }
+
+    .action-btn.is-locked-btn {
+      background: #17171c;
+      color: var(--text-muted);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .action-btn.is-locked-btn:hover {
+      color: var(--gold-soft);
+      background: #1d1d24;
+    }
+
+    /* Gallery Modal */
+    .gallery-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 420px) {
+      .gallery-grid {
+        gap: 7px;
+      }
+    }
+
+    .gallery-tile {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0c0c10;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+
+    .gallery-tile:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-1px);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-tile-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 7px 6px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.86));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f4f4f6;
+    }
+
+    .gallery-empty {
+      text-align: center;
+      padding: 32px 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      background: #0e0e12;
+    }
+
+    /* Fullscreen Lightbox Modal */
+    .lightbox-modal {
+      max-width: 520px;
+      padding: 16px;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #060608;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 58vh;
+      min-height: 220px;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 58vh;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      background: #0e0e12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 520px) {
+      .header-actions {
+        gap: 6px;
+      }
+      .icon-btn.compact-xs {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1083,6 +1484,14 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn compact-xs" id="btnGallery" title="Before Photos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <circle cx="8.5" cy="10" r="1.5"/>
+            <path d="m21 15-4.5-4.5L7 20"/>
+          </svg>
+          <span class="hide-xs">Photos</span>
+        </button>
         <button class="icon-btn compact-xs" id="btnGuide" title="Add to Home Screen">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3v12"/><path d="m7 8 5-5 5 5"/>
@@ -1150,6 +1559,7 @@
           <span class="legend-item"><i class="type-dot hydration"></i> Hydration</span>
           <span class="legend-item"><i class="type-dot mask"></i> T-Zone Mask</span>
           <span class="legend-item"><span class="done-check" style="width:12px;height:12px"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Done</span>
+          <span class="legend-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ead084" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg> Photo</span>
         </div>
       </section>
 
@@ -1164,6 +1574,10 @@
         </div>
 
         <div class="reminder-box" id="detailReminder" style="display:none"></div>
+
+        <input type="file" id="beforePhotoInput" accept="image/*" capture="user" hidden />
+
+        <div class="photo-card" id="photoCard"></div>
 
         <div class="progress-wrap">
           <div class="progress-meta">
@@ -1248,6 +1662,7 @@
 
       <div class="field" style="margin-bottom:0">
         <label>Backup Your Log</label>
+        <p style="margin:0 0 8px;font-size:11.5px;color:var(--text-dim);line-height:1.4">Backs up routines, checkmarks &amp; skin notes. Before photos stay privately on this device (save individual photos from the viewer).</p>
         <div class="backup-row">
           <button class="pill-btn" id="exportBtn">Export JSON</button>
           <button class="pill-btn" id="importBtn">Import JSON</button>
@@ -1287,7 +1702,7 @@
         <div class="guide-num">3</div>
         <div>
           <h3>Privacy & Offline Use</h3>
-          <p>Every checkmark, note, and routine edit saves directly on this device using local storage. No account, login, or tracking.</p>
+          <p>Every checkmark, note, routine edit, and before photo saves directly on this device only. Nothing is uploaded to GitHub or any server.</p>
         </div>
       </div>
 
@@ -1297,11 +1712,304 @@
     </div>
   </div>
 
+
+  <!-- Before Photos Gallery Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="galleryTitle">Skin Photo Log</h2>
+        <button class="icon-btn square" id="closeGallery" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="gallery-meta" id="galleryMeta">Loading saved photos...</div>
+      <div id="galleryBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal lightbox-modal">
+      <div class="modal-head" style="margin-bottom:10px">
+        <div style="min-width:0">
+          <h2 id="lightboxTitle" style="font-size:16px">Before Photo</h2>
+          <div id="lightboxSub" style="font-size:11.5px;color:var(--text-muted);margin-top:2px"></div>
+        </div>
+        <button class="icon-btn square" id="closeLightbox" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="Before skincare photo" />
+      </div>
+
+      <div class="lightbox-nav">
+        <button class="pill-btn" id="lbPrevBtn">&larr; Older</button>
+        <span id="lbCounter" style="font-size:11.5px;color:var(--text-muted)"></span>
+        <button class="pill-btn" id="lbNextBtn">Newer &rarr;</button>
+      </div>
+
+      <div class="lightbox-note" id="lightboxNote" style="display:none"></div>
+
+      <div class="lightbox-actions">
+        <button class="action-btn" id="lbJumpBtn" style="height:36px;font-size:12.5px">Open Night</button>
+        <button class="action-btn" id="lbDownloadBtn" style="height:36px;font-size:12.5px">Save Image</button>
+        <button class="action-btn" id="lbDeleteBtn" style="height:36px;font-size:12.5px;color:var(--danger);border-color:rgba(212,107,107,0.28);flex:0.65">Delete</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     (() => {
       const STORAGE_KEY = 'night_routine_v1';
+      const PHOTO_DB_NAME = 'night_routine_photos_v1';
+      const PHOTO_STORE = 'photos';
+      const PHOTO_MAX_DIM = 1080;
+      const PHOTO_JPEG_QUALITY = 0.80;
+
+      // In-memory photo index & URL cache
+      let photoDb = null;
+      let photoDbReady = false;
+      let photoKeys = new Set();
+      let photoCache = new Map(); // key -> { dateKey, blob, timestamp, width, height, url }
+      let memoryFallbackPhotos = new Map();
+      let isSavingPhoto = false;
+      let lightboxKeys = [];
+      let lightboxIndex = -1;
+
+      function getToday() {
+        const n = new Date();
+        return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      }
+
+      function openPhotoDb() {
+        return new Promise((resolve) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(PHOTO_DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(PHOTO_STORE)) {
+                db.createObjectStore(PHOTO_STORE, { keyPath: 'dateKey' });
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      function dbGetAllKeys() {
+        return new Promise((resolve) => {
+          if (!photoDb) {
+            resolve(Array.from(memoryFallbackPhotos.keys()));
+            return;
+          }
+          try {
+            const tx = photoDb.transaction(PHOTO_STORE, 'readonly');
+            const req = tx.objectStore(PHOTO_STORE).getAllKeys();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+          } catch (_) {
+            resolve([]);
+          }
+        });
+      }
+
+      function dbGetPhoto(key) {
+        return new Promise((resolve) => {
+          if (photoCache.has(key)) {
+            resolve(photoCache.get(key));
+            return;
+          }
+          if (!photoDb) {
+            const mem = memoryFallbackPhotos.get(key) || null;
+            if (mem) photoCache.set(key, mem);
+            resolve(mem);
+            return;
+          }
+          try {
+            const tx = photoDb.transaction(PHOTO_STORE, 'readonly');
+            const req = tx.objectStore(PHOTO_STORE).get(key);
+            req.onsuccess = () => {
+              const rec = req.result || null;
+              if (rec && rec.blob) {
+                rec.url = URL.createObjectURL(rec.blob);
+                photoCache.set(key, rec);
+                resolve(rec);
+              } else {
+                resolve(null);
+              }
+            };
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      function dbPutPhoto(record) {
+        return new Promise((resolve, reject) => {
+          if (photoCache.has(record.dateKey)) {
+            const old = photoCache.get(record.dateKey);
+            if (old && old.url) URL.revokeObjectURL(old.url);
+          }
+          const url = URL.createObjectURL(record.blob);
+          const cached = { ...record, url };
+          if (!photoDb) {
+            memoryFallbackPhotos.set(record.dateKey, cached);
+            photoCache.set(record.dateKey, cached);
+            photoKeys.add(record.dateKey);
+            resolve(cached);
+            return;
+          }
+          try {
+            const tx = photoDb.transaction(PHOTO_STORE, 'readwrite');
+            tx.objectStore(PHOTO_STORE).put({
+              dateKey: record.dateKey,
+              blob: record.blob,
+              timestamp: record.timestamp,
+              width: record.width,
+              height: record.height
+            });
+            tx.oncomplete = () => {
+              photoCache.set(record.dateKey, cached);
+              photoKeys.add(record.dateKey);
+              resolve(cached);
+            };
+            tx.onerror = () => reject(tx.error || new Error('Failed to save photo'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function dbDeletePhoto(key) {
+        return new Promise((resolve) => {
+          if (photoCache.has(key)) {
+            const old = photoCache.get(key);
+            if (old && old.url) URL.revokeObjectURL(old.url);
+            photoCache.delete(key);
+          }
+          photoKeys.delete(key);
+          memoryFallbackPhotos.delete(key);
+          if (!photoDb) {
+            resolve(true);
+            return;
+          }
+          try {
+            const tx = photoDb.transaction(PHOTO_STORE, 'readwrite');
+            tx.objectStore(PHOTO_STORE).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (_) {
+            resolve(false);
+          }
+        });
+      }
+
+      function dbGetAllPhotos() {
+        return new Promise((resolve) => {
+          if (!photoDb) {
+            resolve(Array.from(memoryFallbackPhotos.values()));
+            return;
+          }
+          try {
+            const tx = photoDb.transaction(PHOTO_STORE, 'readonly');
+            const req = tx.objectStore(PHOTO_STORE).getAll();
+            req.onsuccess = () => {
+              const rows = Array.isArray(req.result) ? req.result : [];
+              const hydrated = rows.map((rec) => {
+                if (photoCache.has(rec.dateKey)) return photoCache.get(rec.dateKey);
+                const item = { ...rec, url: URL.createObjectURL(rec.blob) };
+                photoCache.set(rec.dateKey, item);
+                return item;
+              });
+              resolve(hydrated);
+            };
+            req.onerror = () => resolve([]);
+          } catch (_) {
+            resolve([]);
+          }
+        });
+      }
+
+      function hasPhoto(key) {
+        return photoKeys.has(key);
+      }
+
+      async function compressImageFile(file) {
+        let source = null;
+        let width = 0;
+        let height = 0;
+        let cleanup = () => {};
+
+        if (typeof createImageBitmap === 'function') {
+          try {
+            const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+            source = bmp;
+            width = bmp.width;
+            height = bmp.height;
+            cleanup = () => { if (bmp.close) bmp.close(); };
+          } catch (_) {
+            source = null;
+          }
+        }
+
+        if (!source) {
+          const objUrl = URL.createObjectURL(file);
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Could not decode image'));
+            el.src = objUrl;
+          });
+          source = img;
+          width = img.naturalWidth || img.width;
+          height = img.naturalHeight || img.height;
+          cleanup = () => URL.revokeObjectURL(objUrl);
+        }
+
+        const scale = Math.min(1, PHOTO_MAX_DIM / Math.max(width, height, 1));
+        const targetW = Math.max(1, Math.round(width * scale));
+        const targetH = Math.max(1, Math.round(height * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(source, 0, 0, targetW, targetH);
+        cleanup();
+
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob((b) => {
+            if (b) resolve(b);
+            else reject(new Error('Compression failed'));
+          }, 'image/jpeg', PHOTO_JPEG_QUALITY);
+        });
+
+        return { blob, width: targetW, height: targetH };
+      }
+
+      function formatPhotoTime(ms) {
+        if (!ms) return '';
+        const d = new Date(ms);
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
       const DAY_NAMES_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
       const DAY_NAMES_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       // JS getDay() -> Mon=0..Sun=6
@@ -1440,9 +2148,8 @@
         };
       }
 
-      const today = new Date();
       let state = loadState();
-      let selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      let selectedDate = getToday();
       let cursorDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
       let viewMode = 'month';
       let editingJsDay = 1;
@@ -1475,6 +2182,19 @@
       const statOutOf = document.getElementById('statOutOf');
       const statMonthLabel = document.getElementById('statMonthLabel');
       const toastEl = document.getElementById('toast');
+      const photoCard = document.getElementById('photoCard');
+      const beforePhotoInput = document.getElementById('beforePhotoInput');
+      const galleryModal = document.getElementById('galleryModal');
+      const galleryMeta = document.getElementById('galleryMeta');
+      const galleryBody = document.getElementById('galleryBody');
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxSub = document.getElementById('lightboxSub');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxNote = document.getElementById('lightboxNote');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbPrevBtn = document.getElementById('lbPrevBtn');
+      const lbNextBtn = document.getElementById('lbNextBtn');
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -1492,7 +2212,7 @@
       }
 
       function computeStreak() {
-        const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const now = getToday();
         let cursor = now;
         // If today isn't completed yet, start checking from yesterday so an active streak stays intact
         if (!getDayStatus(cursor).allDone) {
@@ -1517,8 +2237,9 @@
         const year = cursorDate.getFullYear();
         const month = cursorDate.getMonth();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
-        const denom = isCurrentMonth ? today.getDate() : daysInMonth;
+        const now = getToday();
+        const isCurrentMonth = year === now.getFullYear() && month === now.getMonth();
+        const denom = isCurrentMonth ? now.getDate() : daysInMonth;
 
         let doneCount = 0;
         for (let d = 1; d <= denom; d++) {
@@ -1526,7 +2247,7 @@
         }
         const rate = denom > 0 ? Math.round((doneCount / denom) * 100) : 0;
 
-        statMonthLabel.textContent = MONTHS[month].slice(0, 3) + (year !== today.getFullYear() ? ` ${year}` : '');
+        statMonthLabel.textContent = MONTHS[month].slice(0, 3) + (year !== now.getFullYear() ? ` ${year}` : '');
         statRate.textContent = rate;
         statDone.textContent = doneCount;
         statOutOf.textContent = `/ ${denom}`;
@@ -1565,7 +2286,7 @@
           cell.type = 'button';
           cell.className = 'day-cell';
           const isOutside = viewMode === 'month' && d.getMonth() !== cursorDate.getMonth();
-          const isToday = sameDay(d, today);
+          const isToday = sameDay(d, getToday());
           const isSelected = sameDay(d, selectedDate);
           const routine = getDayRoutine(d);
           const status = getDayStatus(d);
@@ -1588,7 +2309,12 @@
             ? `<div class="week-row-extra">${escapeHtml(routine.name.replace(' Night', ''))}</div>`
             : '';
 
+          const photoPip = hasPhoto(dateKey(d))
+            ? `<span class="photo-pip" title="Before photo saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></span>`
+            : '';
+
           cell.innerHTML = `
+            ${photoPip}
             <span class="day-num">${d.getDate()}</span>
             ${weekExtra}
             <span class="day-meta">${metaHtml}</span>
@@ -1608,11 +2334,115 @@
         });
       }
 
+      function promptPhotoRequired(isTodayFlag) {
+        photoCard.classList.remove('shake');
+        void photoCard.offsetWidth;
+        photoCard.classList.add('shake');
+        if (photoCard.scrollIntoView) {
+          photoCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        showToast(isTodayFlag ? 'Take a before photo first to unlock tonight’s steps' : 'Take a before photo first to unlock this night');
+      }
+
+      async function renderPhotoCard(key, isToday) {
+        if (isSavingPhoto) {
+          photoCard.className = 'photo-card';
+          photoCard.innerHTML = `
+            <div class="photo-required-inner">
+              <div class="cam-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+              </div>
+              <h3>Saving before photo...</h3>
+              <p>Compressing and storing privately on this device.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (!hasPhoto(key)) {
+          photoCard.className = 'photo-card';
+          const heading = isToday ? 'Take tonight’s before photo' : 'Before photo required';
+          const desc = isToday
+            ? 'Snap a quick photo of your skin before applying products to unlock tonight’s checklist.'
+            : 'Add a before photo for this date to unlock and check off its steps.';
+          photoCard.innerHTML = `
+            <div class="photo-required-inner">
+              <div class="cam-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+              </div>
+              <h3>${heading}</h3>
+              <p>${desc}</p>
+              <label for="beforePhotoInput" class="photo-cta-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                Take Before Photo
+              </label>
+              <div class="photo-privacy-note">Saved privately on this phone only — never uploaded.</div>
+            </div>
+          `;
+          return;
+        }
+
+        // Saved photo state: fetch blob URL cleanly
+        const rec = await dbGetPhoto(key);
+        // Guard against user quickly switching to another day while awaiting IndexedDB
+        if (dateKey(selectedDate) !== key) return;
+        if (!rec) {
+          photoKeys.delete(key);
+          renderAll();
+          return;
+        }
+
+        photoCard.className = 'photo-card is-saved';
+        const timeStr = formatPhotoTime(rec.timestamp);
+        photoCard.innerHTML = `
+          <div class="photo-saved-inner">
+            <button type="button" class="photo-thumb-btn" id="openThumbBtn" aria-label="View full before photo">
+              <img src="${rec.url}" alt="Before skincare photo" />
+              <span class="photo-thumb-zoom">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </span>
+            </button>
+            <div class="photo-saved-info">
+              <div class="photo-saved-status">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                Before photo saved
+              </div>
+              <div class="photo-saved-time">${timeStr ? `Taken at ${timeStr}` : 'Saved on device'} · Tap photo to view</div>
+              <div class="photo-saved-actions">
+                <label for="beforePhotoInput" class="photo-mini-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/></svg>
+                  Retake
+                </label>
+                <button type="button" class="photo-mini-btn danger" id="deletePhotoBtn">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('openThumbBtn').addEventListener('click', () => {
+          openLightboxForKey(key);
+        });
+
+        document.getElementById('deletePhotoBtn').addEventListener('click', async () => {
+          if (!confirm('Delete this night’s before photo? Steps will lock again until you take a new photo.')) return;
+          await dbDeletePhoto(key);
+          renderAll();
+          showToast('Before photo deleted');
+        });
+      }
+
       function renderDetail() {
         const key = dateKey(selectedDate);
         const routine = getDayRoutine(selectedDate);
         const status = getDayStatus(selectedDate);
-        const isToday = sameDay(selectedDate, today);
+        const isToday = sameDay(selectedDate, getToday());
+        const unlocked = hasPhoto(key);
 
         detailDate.textContent = `${DAY_NAMES_LONG[selectedDate.getDay()]}, ${MONTHS[selectedDate.getMonth()]} ${selectedDate.getDate()}${isToday ? ' · Tonight' : ''}`;
         detailTitle.textContent = routine.name;
@@ -1628,25 +2458,39 @@
           detailReminder.style.display = 'none';
         }
 
+        renderPhotoCard(key, isToday);
+
         const optNote = routine.steps.some(s => s.optional) ? ' (+ optional)' : '';
-        progressText.textContent = `${status.doneCore} / ${status.totalCore} core steps${optNote}`;
+        const lockChip = !unlocked
+          ? `<span class="lock-pill"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Locked</span>`
+          : '';
+        progressText.innerHTML = `${status.doneCore} / ${status.totalCore} core steps${optNote}${lockChip}`;
         progressFill.style.width = `${Math.round(status.ratio * 100)}%`;
 
-        markAllBtn.textContent = status.allDone ? 'All Done ✓' : 'Complete Night';
+        if (!unlocked) {
+          markAllBtn.classList.add('is-locked-btn');
+          markAllBtn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Take Photo to Unlock</span>`;
+        } else {
+          markAllBtn.classList.remove('is-locked-btn');
+          markAllBtn.textContent = status.allDone ? 'All Done ✓' : 'Complete Night';
+        }
 
         stepList.innerHTML = '';
         routine.steps.forEach((step, idx) => {
           const checked = status.checked.has(step.id);
           const item = document.createElement('div');
-          item.className = 'step-item' + (checked ? ' checked' : '');
+          item.className = 'step-item' + (checked ? ' checked' : '') + (!unlocked ? ' locked' : '');
           item.setAttribute('role', 'checkbox');
           item.setAttribute('aria-checked', String(checked));
+          item.setAttribute('aria-disabled', String(!unlocked));
           item.tabIndex = 0;
 
+          const iconHtml = !unlocked
+            ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+            : (checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : '');
+
           item.innerHTML = `
-            <span class="check-circle">
-              ${checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}
-            </span>
+            <span class="check-circle">${iconHtml}</span>
             <div class="step-content">
               <div class="step-name-row">
                 <span class="step-order">${idx + 1}.</span>
@@ -1658,6 +2502,10 @@
           `;
 
           const toggle = () => {
+            if (!hasPhoto(key)) {
+              promptPhotoRequired(isToday);
+              return;
+            }
             const set = new Set(state.logs[key] || []);
             if (set.has(step.id)) set.delete(step.id);
             else set.add(step.id);
@@ -1707,7 +2555,7 @@
       });
 
       todayBtn.addEventListener('click', () => {
-        selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        selectedDate = getToday();
         cursorDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
         renderAll();
       });
@@ -1729,6 +2577,10 @@
 
       markAllBtn.addEventListener('click', () => {
         const key = dateKey(selectedDate);
+        if (!hasPhoto(key)) {
+          promptPhotoRequired(sameDay(selectedDate, getToday()));
+          return;
+        }
         const routine = getDayRoutine(selectedDate);
         const current = new Set(state.logs[key] || []);
         routine.steps.forEach(s => { if (!s.optional) current.add(s.id); });
@@ -1878,7 +2730,7 @@
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `night-routine-backup-${dateKey(today)}.json`;
+        a.download = `night-routine-backup-${dateKey(getToday())}.json`;
         a.click();
         URL.revokeObjectURL(a.href);
         showToast('Backup exported');
@@ -1967,8 +2819,201 @@
         });
       }
 
-      // Initial draw
+      // Before photo capture handler
+      beforePhotoInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const targetKey = dateKey(selectedDate);
+        const hadPhoto = hasPhoto(targetKey);
+        isSavingPhoto = true;
+        renderPhotoCard(targetKey, sameDay(selectedDate, getToday()));
+
+        try {
+          const { blob, width, height } = await compressImageFile(file);
+          await dbPutPhoto({
+            dateKey: targetKey,
+            blob,
+            timestamp: Date.now(),
+            width,
+            height
+          });
+          isSavingPhoto = false;
+          renderAll();
+          showToast(hadPhoto ? 'Before photo updated' : 'Before photo saved — steps unlocked!');
+        } catch (_) {
+          isSavingPhoto = false;
+          renderAll();
+          showToast('Could not save photo — try again');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      // Photo Gallery & Lightbox
+      async function renderGallery() {
+        galleryMeta.textContent = 'Loading saved photos...';
+        galleryBody.innerHTML = '';
+        const rows = await dbGetAllPhotos();
+        rows.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+        const totalBytes = rows.reduce((sum, r) => sum + (r.blob ? r.blob.size : 0), 0);
+
+        if (rows.length === 0) {
+          galleryMeta.textContent = '0 photos saved on this device';
+          galleryBody.innerHTML = '<div class="gallery-empty">No before photos yet.<br/>Take tonight’s photo on the main screen to start your private skin timeline.</div>';
+          return;
+        }
+
+        galleryMeta.textContent = `${rows.length} ${rows.length === 1 ? 'photo' : 'photos'} · ${formatBytes(totalBytes)} stored privately on this device`;
+        const grid = document.createElement('div');
+        grid.className = 'gallery-grid';
+
+        rows.forEach((rec) => {
+          const d = parseKey(rec.dateKey);
+          const routine = getDayRoutine(d);
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'gallery-tile';
+          const shortDate = `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}`;
+          tile.innerHTML = `
+            <img src="${rec.url}" alt="Before photo from ${shortDate}" loading="lazy" />
+            <div class="gallery-tile-cap">
+              <span>${shortDate}</span>
+              <i class="type-dot ${escapeHtml(routine.type || 'hydration')}" style="width:6px;height:6px;flex-shrink:0"></i>
+            </div>
+          `;
+          tile.addEventListener('click', () => {
+            openLightboxForKey(rec.dateKey);
+          });
+          grid.appendChild(tile);
+        });
+
+        galleryBody.appendChild(grid);
+      }
+
+      async function openLightboxForKey(key) {
+        lightboxKeys = Array.from(photoKeys).sort(); // oldest -> newest
+        lightboxIndex = lightboxKeys.indexOf(key);
+        if (lightboxIndex === -1) return;
+        await drawLightbox();
+        lightboxModal.classList.add('open');
+      }
+
+      async function drawLightbox() {
+        const key = lightboxKeys[lightboxIndex];
+        if (!key) {
+          lightboxModal.classList.remove('open');
+          return;
+        }
+        const rec = await dbGetPhoto(key);
+        if (!rec) return;
+        const d = parseKey(key);
+        const routine = getDayRoutine(d);
+        const timeStr = formatPhotoTime(rec.timestamp);
+
+        lightboxTitle.textContent = `${DAY_NAMES_LONG[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+        lightboxSub.textContent = `${routine.name}${timeStr ? ` · Taken at ${timeStr}` : ''}`;
+        lightboxImg.src = rec.url;
+
+        const note = (state.notes[key] || '').trim();
+        if (note) {
+          lightboxNote.style.display = 'block';
+          lightboxNote.textContent = note;
+        } else {
+          lightboxNote.style.display = 'none';
+        }
+
+        lbCounter.textContent = `${lightboxIndex + 1} of ${lightboxKeys.length}`;
+        lbPrevBtn.disabled = lightboxIndex <= 0;
+        lbNextBtn.disabled = lightboxIndex >= lightboxKeys.length - 1;
+        lbPrevBtn.style.opacity = lbPrevBtn.disabled ? '0.4' : '1';
+        lbNextBtn.style.opacity = lbNextBtn.disabled ? '0.4' : '1';
+      }
+
+      document.getElementById('btnGallery').addEventListener('click', () => {
+        galleryModal.classList.add('open');
+        renderGallery();
+      });
+      document.getElementById('closeGallery').addEventListener('click', () => galleryModal.classList.remove('open'));
+      galleryModal.addEventListener('click', (e) => { if (e.target === galleryModal) galleryModal.classList.remove('open'); });
+
+      document.getElementById('closeLightbox').addEventListener('click', () => lightboxModal.classList.remove('open'));
+      lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) lightboxModal.classList.remove('open'); });
+
+      lbPrevBtn.addEventListener('click', async () => {
+        if (lightboxIndex > 0) {
+          lightboxIndex--;
+          await drawLightbox();
+        }
+      });
+
+      lbNextBtn.addEventListener('click', async () => {
+        if (lightboxIndex < lightboxKeys.length - 1) {
+          lightboxIndex++;
+          await drawLightbox();
+        }
+      });
+
+      document.getElementById('lbJumpBtn').addEventListener('click', () => {
+        const key = lightboxKeys[lightboxIndex];
+        if (!key) return;
+        selectedDate = parseKey(key);
+        cursorDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+        lightboxModal.classList.remove('open');
+        galleryModal.classList.remove('open');
+        renderAll();
+      });
+
+      document.getElementById('lbDownloadBtn').addEventListener('click', async () => {
+        const key = lightboxKeys[lightboxIndex];
+        if (!key) return;
+        const rec = await dbGetPhoto(key);
+        if (!rec) return;
+        const a = document.createElement('a');
+        a.href = rec.url;
+        a.download = `night-routine-before-${key}.jpg`;
+        a.click();
+        showToast('Photo saved');
+      });
+
+      document.getElementById('lbDeleteBtn').addEventListener('click', async () => {
+        const key = lightboxKeys[lightboxIndex];
+        if (!key) return;
+        if (!confirm('Delete this night’s before photo? Steps for that night will lock again until you take a new photo.')) return;
+        await dbDeletePhoto(key);
+        lightboxKeys = Array.from(photoKeys).sort();
+        renderAll();
+        if (galleryModal.classList.contains('open')) renderGallery();
+        if (lightboxKeys.length === 0) {
+          lightboxModal.classList.remove('open');
+        } else {
+          lightboxIndex = Math.min(lightboxIndex, lightboxKeys.length - 1);
+          await drawLightbox();
+        }
+        showToast('Before photo deleted');
+      });
+
+      // Close modals with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          lightboxModal.classList.remove('open');
+          galleryModal.classList.remove('open');
+          editModal.classList.remove('open');
+          guideModal.classList.remove('open');
+        }
+      });
+
+      // Initial boot: draw immediately, then hydrate IndexedDB photo index
       renderAll();
+      (async () => {
+        photoDb = await openPhotoDb();
+        photoDbReady = true;
+        const keys = await dbGetAllKeys();
+        photoKeys = new Set(keys);
+        if (!photoDb) {
+          showToast('Note: Private mode may limit photo saving');
+        }
+        renderAll();
+      })();
     })();
   </script>
 </body>
