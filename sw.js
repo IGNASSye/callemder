@@ -1,4 +1,4 @@
-const CACHE_NAME = 'night-routine-v2';
+const CACHE_NAME = 'night-routine-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -40,8 +40,12 @@ self.addEventListener('fetch', (event) => {
       fetch(event.request)
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+            const copyIndex = response.clone();
+            const copyRoot = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put('./index.html', copyIndex);
+              cache.put('./', copyRoot);
+            });
           }
           return response;
         })

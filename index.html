@@ -1150,6 +1150,14 @@
       max-width: 300px;
     }
 
+    .photo-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-top: 2px;
+    }
+
     .photo-cta-btn {
       display: inline-flex;
       align-items: center;
@@ -1157,15 +1165,31 @@
       gap: 8px;
       width: 100%;
       height: 41px;
-      margin-top: 2px;
       border-radius: 11px;
+      border: 1px solid transparent;
       background: linear-gradient(135deg, #d8b546, #b9932c);
       color: #0b0b0d;
       font-size: 13.5px;
       font-weight: 650;
       cursor: pointer;
       user-select: none;
-      transition: filter 0.14s ease, transform 0.1s ease;
+      transition: filter 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .photo-cta-btn.secondary {
+      height: 38px;
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .photo-cta-btn.secondary:hover {
+      filter: none;
+      background: var(--surface-hover);
+      border-color: var(--gold-border);
+      color: var(--gold-soft);
     }
 
     .photo-cta-btn:hover {
@@ -1576,6 +1600,7 @@
         <div class="reminder-box" id="detailReminder" style="display:none"></div>
 
         <input type="file" id="beforePhotoInput" accept="image/*" capture="user" hidden />
+        <input type="file" id="beforeLibraryInput" accept="image/*" hidden />
 
         <div class="photo-card" id="photoCard"></div>
 
@@ -1878,7 +1903,8 @@
               blob: record.blob,
               timestamp: record.timestamp,
               width: record.width,
-              height: record.height
+              height: record.height,
+              source: record.source || 'camera'
             });
             tx.oncomplete = () => {
               photoCache.set(record.dateKey, cached);
@@ -2184,6 +2210,7 @@
       const toastEl = document.getElementById('toast');
       const photoCard = document.getElementById('photoCard');
       const beforePhotoInput = document.getElementById('beforePhotoInput');
+      const beforeLibraryInput = document.getElementById('beforeLibraryInput');
       const galleryModal = document.getElementById('galleryModal');
       const galleryMeta = document.getElementById('galleryMeta');
       const galleryBody = document.getElementById('galleryBody');
@@ -2341,7 +2368,7 @@
         if (photoCard.scrollIntoView) {
           photoCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
-        showToast(isTodayFlag ? 'Take a before photo first to unlock tonight’s steps' : 'Take a before photo first to unlock this night');
+        showToast(isTodayFlag ? 'Take or pick a before photo first to unlock tonight’s steps' : 'Take or pick a before photo first to unlock this night');
       }
 
       async function renderPhotoCard(key, isToday) {
@@ -2361,10 +2388,10 @@
 
         if (!hasPhoto(key)) {
           photoCard.className = 'photo-card';
-          const heading = isToday ? 'Take tonight’s before photo' : 'Before photo required';
+          const heading = isToday ? 'Add tonight’s before photo' : 'Before photo required';
           const desc = isToday
-            ? 'Snap a quick photo of your skin before applying products to unlock tonight’s checklist.'
-            : 'Add a before photo for this date to unlock and check off its steps.';
+            ? 'Take a quick photo or choose one from your camera roll before applying products to unlock tonight’s checklist.'
+            : 'Take a before photo or choose one from your camera roll to unlock and check off its steps.';
           photoCard.innerHTML = `
             <div class="photo-required-inner">
               <div class="cam-badge">
@@ -2375,13 +2402,23 @@
               </div>
               <h3>${heading}</h3>
               <p>${desc}</p>
-              <label for="beforePhotoInput" class="photo-cta-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>
-                  <circle cx="12" cy="13" r="3"/>
-                </svg>
-                Take Before Photo
-              </label>
+              <div class="photo-cta-stack">
+                <label for="beforePhotoInput" class="photo-cta-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>
+                    <circle cx="12" cy="13" r="3"/>
+                  </svg>
+                  Take Before Photo
+                </label>
+                <label for="beforeLibraryInput" class="photo-cta-btn secondary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <circle cx="8.5" cy="10" r="1.5"/>
+                    <path d="m21 15-4.5-4.5L7 20"/>
+                  </svg>
+                  Choose from Camera Roll
+                </label>
+              </div>
               <div class="photo-privacy-note">Saved privately on this phone only — never uploaded.</div>
             </div>
           `;
@@ -2400,6 +2437,7 @@
 
         photoCard.className = 'photo-card is-saved';
         const timeStr = formatPhotoTime(rec.timestamp);
+        const verb = rec.source === 'library' ? 'Added' : 'Taken';
         photoCard.innerHTML = `
           <div class="photo-saved-inner">
             <button type="button" class="photo-thumb-btn" id="openThumbBtn" aria-label="View full before photo">
@@ -2413,11 +2451,15 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                 Before photo saved
               </div>
-              <div class="photo-saved-time">${timeStr ? `Taken at ${timeStr}` : 'Saved on device'} · Tap photo to view</div>
+              <div class="photo-saved-time">${timeStr ? `${verb} at ${timeStr}` : 'Saved on device'} · Tap photo to view</div>
               <div class="photo-saved-actions">
                 <label for="beforePhotoInput" class="photo-mini-btn">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/></svg>
                   Retake
+                </label>
+                <label for="beforeLibraryInput" class="photo-mini-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+                  Camera Roll
                 </label>
                 <button type="button" class="photo-mini-btn danger" id="deletePhotoBtn">Delete</button>
               </div>
@@ -2430,7 +2472,7 @@
         });
 
         document.getElementById('deletePhotoBtn').addEventListener('click', async () => {
-          if (!confirm('Delete this night’s before photo? Steps will lock again until you take a new photo.')) return;
+          if (!confirm('Delete this night’s before photo? Steps will lock again until you add a new photo.')) return;
           await dbDeletePhoto(key);
           renderAll();
           showToast('Before photo deleted');
@@ -2469,7 +2511,7 @@
 
         if (!unlocked) {
           markAllBtn.classList.add('is-locked-btn');
-          markAllBtn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Take Photo to Unlock</span>`;
+          markAllBtn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Add Photo to Unlock</span>`;
         } else {
           markAllBtn.classList.remove('is-locked-btn');
           markAllBtn.textContent = status.allDone ? 'All Done ✓' : 'Complete Night';
@@ -2819,10 +2861,15 @@
         });
       }
 
-      // Before photo capture handler
-      beforePhotoInput.addEventListener('change', async (e) => {
+      // Shared before photo handler (camera & camera roll)
+      async function handlePhotoSelection(e, source) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
+        if (file.type && !file.type.startsWith('image/')) {
+          showToast('Please choose an image file');
+          e.target.value = '';
+          return;
+        }
         const targetKey = dateKey(selectedDate);
         const hadPhoto = hasPhoto(targetKey);
         isSavingPhoto = true;
@@ -2835,7 +2882,8 @@
             blob,
             timestamp: Date.now(),
             width,
-            height
+            height,
+            source
           });
           isSavingPhoto = false;
           renderAll();
@@ -2847,7 +2895,10 @@
         } finally {
           e.target.value = '';
         }
-      });
+      }
+
+      beforePhotoInput.addEventListener('change', (e) => handlePhotoSelection(e, 'camera'));
+      beforeLibraryInput.addEventListener('change', (e) => handlePhotoSelection(e, 'library'));
 
       // Photo Gallery & Lightbox
       async function renderGallery() {
@@ -2859,7 +2910,7 @@
 
         if (rows.length === 0) {
           galleryMeta.textContent = '0 photos saved on this device';
-          galleryBody.innerHTML = '<div class="gallery-empty">No before photos yet.<br/>Take tonight’s photo on the main screen to start your private skin timeline.</div>';
+          galleryBody.innerHTML = '<div class="gallery-empty">No before photos yet.<br/>Take tonight’s photo or pick one from your camera roll on the main screen to start your private skin timeline.</div>';
           return;
         }
 
@@ -2911,7 +2962,8 @@
         const timeStr = formatPhotoTime(rec.timestamp);
 
         lightboxTitle.textContent = `${DAY_NAMES_LONG[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
-        lightboxSub.textContent = `${routine.name}${timeStr ? ` · Taken at ${timeStr}` : ''}`;
+        const verb = rec.source === 'library' ? 'Added' : 'Taken';
+        lightboxSub.textContent = `${routine.name}${timeStr ? ` · ${verb} at ${timeStr}` : ''}`;
         lightboxImg.src = rec.url;
 
         const note = (state.notes[key] || '').trim();
@@ -2978,7 +3030,7 @@
       document.getElementById('lbDeleteBtn').addEventListener('click', async () => {
         const key = lightboxKeys[lightboxIndex];
         if (!key) return;
-        if (!confirm('Delete this night’s before photo? Steps for that night will lock again until you take a new photo.')) return;
+        if (!confirm('Delete this night’s before photo? Steps for that night will lock again until you add a new photo.')) return;
         await dbDeletePhoto(key);
         lightboxKeys = Array.from(photoKeys).sort();
         renderAll();
